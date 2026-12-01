@@ -8,7 +8,18 @@ JNTO reported 34.643 million arrivals in January–October 2026 (-2.5% YoY), des
 
 Source: [JNTO, November 18, 2026 release](https://www.jnto.go.jp/news/press/20261118_monthly.html). The latest observations are provisional/preliminary.
 
-## 2027 revised demand outlook
+## Integrated 2027 arrivals and spending outlook (latest)
+
+The [market outlook](market_outlook_2027/README.md) combines official JNTO and JTA statistics for 20 markets plus Other. The middle planning scenario yields **43.02 million arrivals and JPY 9.71 trillion travel spending**. The flat and full recent growth scenarios yield 41.78m / JPY 9.58tn and 44.26m / JPY 9.84tn respectively. These are conditional sensitivities, not prediction intervals.
+
+- [Market-level forecast and spending CSV](market_outlook_2027/market_forecasts.csv)
+- [Scenario assumptions and spending sensitivity](market_outlook_2027/scenario_matrix.csv)
+- [Model choice and data sources](market_outlook_2027/README.md)
+- [Reproducible Python code](market_outlook_2027/market_outlook.py)
+
+National arrivals baseline: seasonal naive; national expenditure benchmark: quarterly seasonal naive. Market spending scenarios apply matched-period effective spending intensity to arrivals. Full validation of the joint market model remains future work.
+
+## Earlier 2027 revised demand outlook
 Using 46 months of official monthly data (Jan 2023–Oct 2026), we evaluated seasonal naive, ETS, SARIMA and Ridge regression by national and source-market time series.
 
 | National model | 2025 MAPE | 2026 Jan–Oct MAPE | 2027 |
