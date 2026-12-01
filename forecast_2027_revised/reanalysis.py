@@ -1,3 +1,5 @@
+# 過去の分析：国別予測モデルの比較（最新版は single_forecast_2027/predict.py）
+# 01. ライブラリ・入力データ
 from pathlib import Path
 import warnings
 import numpy as np
@@ -12,6 +14,8 @@ D=pd.read_csv(P/'monthly_markets.csv',parse_dates=['date']).set_index('date').as
 assert not D.isna().any().any()
 assert (D[['china','korea','taiwan']].sum(axis=1)<D.total).all()
 D['other']=D.total-D[['china','korea','taiwan']].sum(axis=1)
+
+# 02. 予測モデルと特徴量の定義
 METHODS=['Seasonal naive','ETS','SARIMA','Ridge']
 def features(idx,origin):
     t=(idx.year-origin.year)*12+idx.month-origin.month
@@ -31,6 +35,8 @@ def forecast(s,h,m):
             p=np.exp(model.predict(features(future,s.index[0])))
         else: raise ValueError(m)
     return np.maximum(np.asarray(p),0)
+
+# 03. 市場別の時系列検証と将来予測
 rows=[]; fs=[]
 for market in D.columns:
     s=D[market].astype(float)
@@ -47,10 +53,14 @@ for market in D.columns:
             p=forecast(s,len(idx),method)
             fs.extend([[market,dt.date(),method,int(round(v))] for dt,v in zip(idx,p)])
         except Exception as e: print(market,method,e)
+
+# 04. 検証結果と月別予測を保存
 V=pd.DataFrame(rows,columns=['market','train_end','method','months','MAPE','MAE','status']);V.to_csv(P/'validation.csv',index=False)
 F=pd.DataFrame(fs,columns=['market','date','method','arrivals']);F.to_csv(P/'forecast.csv',index=False)
 print(V.pivot(index=['market','method'],columns='train_end',values='MAPE').round(2))
 print(F[F.date.astype(str).str.startswith('2027')].groupby(['market','method']).arrivals.sum().unstack().round())
+
+# 05. 市場別成長率によるシナリオ試算
 B=F[(F.method=='Seasonal naive') & (F.market!='total')].pivot(index='date',columns='market',values='arrivals')
 r=(D.loc['2026'].sum()/D.loc['2025-01':'2025-10'].sum()-1).drop('total')
 S=[]
@@ -60,5 +70,7 @@ for scenario,factor in [('baseline',0),('half recent YoY',.5),('full recent YoY'
         p=row*(1+r*factor)
         for m,v in p.items(): S.append([scenario,dt,m,round(v)])
         S.append([scenario,dt,'total',round(p.sum())])
+
+# 06. シナリオ結果を保存
 S=pd.DataFrame(S,columns=['scenario','date','market','arrivals']);S.to_csv(P/'scenarios.csv',index=False)
 print(S.groupby(['scenario','market']).arrivals.sum().unstack())
