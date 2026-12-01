@@ -1,56 +1,42 @@
 # Japan Inbound Tourism Analysis
 
 ## Overview
-This project analyzes inbound tourism trends to Japan and forecasts future demand using data analytics and machine learning.
+Independent, data-driven analysis of Japan's inbound tourism market, source-market opportunities, and demand planning for 2027. The project supports business decisions through reproducible Python analysis and company-facing PDF reports.
 
-## Latest update — October 2026 (released 18 November 2026)
+## Latest findings (1 December 2026)
+JNTO reported 34.643 million arrivals in January–October 2026 (-2.5% YoY), despite October reaching 3.913 million (+0.4%). Excluding China, cumulative arrivals increased 13.1%. South Korea (+21.4%) and Taiwan (+17.7%) offset part of China's decline (-54.7%).
 
-Official JNTO data show 34.643 million arrivals in January–October 2026 (-2.5% year on year), despite October reaching 3.913 million (+0.4%). Excluding China, cumulative arrivals rose 13.1%. South Korea (+21.4%) and Taiwan (+17.7%) offset part of China's decline (-54.7%).
+Source: [JNTO, November 18, 2026 release](https://www.jnto.go.jp/news/press/20261118_monthly.html). The latest observations are provisional/preliminary.
 
-- [Latest market analysis and methodology](updates/2026-10.md)
-- [Monthly arrivals CSV](updates/monthly_arrivals_2026_10.csv)
-- [Market-level comparison CSV](updates/market_arrivals_2026_10.csv)
+## 2027 revised demand outlook
+Using 46 months of official monthly data (Jan 2023–Oct 2026), we evaluated seasonal naive, ETS, SARIMA and Ridge regression by national and source-market time series.
 
-Source: [Japan National Tourism Organization (JNTO)](https://www.jnto.go.jp/news/press/20261118_monthly.html). 2026 data are preliminary/provisional. The previous Prophet forecast has not yet been re-estimated; its numerical accuracy against the new observations remains unverified.
+| National model | 2025 MAPE | 2026 Jan–Oct MAPE | 2027 |
+|---|---:|---:|---:|
+| Seasonal naive | 13.40% | 4.78% | 41.78m |
+| ETS | 9.82% | 7.83% | 45.57m |
+| SARIMA | nonconvergent | 10.69% | 43.05m |
+| Ridge | 27.66% | 36.43% | 56.69m |
 
-## 2027 forecast — December 2026 update
+Seasonal naive is the conservative national planning baseline. ETS is a stable candidate for South Korea, Taiwan and other markets. China requires scenario analysis because forecast errors are large. The reconciled market scenarios yield 41.78m, 43.01m and 44.24m arrivals; these are sensitivities, not statistical prediction intervals. Selection is retrospective, so validation errors are not independent final test results.
 
-Using official JNTO monthly arrivals for January 2023–October 2026, the latest validation favors a conservative seasonal-naive baseline of **41.78 million arrivals in 2027** (2026 full-year estimate: 41.78 million). SARIMA estimates 43.05 million and ETS 45.57 million. Recent YoY and a flat-China/growing-ex-China scenario give illustrative values of 39.68 and 46.70 million, not confidence bounds. Prophet was unavailable in this execution environment; the original Prophet model is preserved.
+- [Revised analysis, methodology and market scenarios](forecast_2027_revised/README.md)
+- [Python code](forecast_2027_revised/reanalysis.py)
+- [Source data](forecast_2027_revised/monthly_markets.csv)
+- [Validation results](forecast_2027_revised/validation.csv)
+- [Monthly forecasts](forecast_2027_revised/forecast.csv)
+- [Scenario data](forecast_2027_revised/scenarios.csv)
+- [October 2026 market comparison](updates/2026-10.md)
 
-[Forecast methodology, monthly results, validation and reproducible code](forecast_2027/README.md).
+## Business use
+Prioritize acquisition experiments in South Korea and Taiwan, diversify source-market exposure and track China separately. Evaluate India and Mexico as smaller growth markets. Arrival volume alone does not establish customer profitability.
 
-## Tools
-- BigQuery (data extraction)
-- Python (forecasting with Prophet)
-- Tableau (data visualization)
+## Tools and data flow
+JNTO official statistics → Python (pandas, statsmodels, scikit-learn) → reproducible CSV analysis and business PDF report. Historical BigQuery extraction SQL is retained.
 
-## Data Flow
-BigQuery → Python → Tableau
+## Historical work
+- [Original Prophet pipeline](forecast_model.py)
+- [Historical SQL](data_extraction.sql)
+- [Earlier 2027 forecast](forecast_2027/README.md)
 
-## Analysis
-- Identified post-COVID recovery trends
-- Analyzed major source markets (especially East Asia)
-- Built a time series forecasting model using Prophet
-
-## Original Key Insights (historical analysis)
-- Inbound tourism shows strong recovery after COVID-19
-- East Asia (China, Korea, Taiwan) is the primary growth driver
-- Clear seasonality patterns exist across markets
-- Demand is expected to continue growing toward 2027
-
-## Original Result (historical analysis)
-The original model anticipated continued growth following the post-COVID recovery. The October 2026 update above supersedes the earlier qualitative outlook; a new forecast requires refitting and validation.
-
-## Files
-- forecast_model.py: Time series forecasting pipeline using Prophet
-- data_extraction.sql: SQL queries used for data extraction and preprocessing
-
-## Dataset
-- Source: Japan Tourism Statistics (official data)
-
-## Dashboard
-Tableau Public:
-https://public.tableau.com/app/profile/yuhi.nishiyama/vizzes
-
-## Note
-Some country labels and field names remain in Japanese because the original dataset is in Japanese.
+The old forecast is retained for comparison, not presented as the current estimate. Prophet was not installed for the revised analysis. Full country-level forecasts, independent holdout evaluation, and external drivers remain future work.
