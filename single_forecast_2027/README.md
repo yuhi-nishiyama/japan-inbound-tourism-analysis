@@ -1,4 +1,6 @@
 # 2027年訪日観光市場の単一予測（最新版）
+[企業向けレポート](../reports/README.md) ｜ [分析コード・データの目次](../docs/README.md)
+
 2026年12月1日時点。従来の成長率を仮定した3ケースに代えて、月次実績に適合させた統計モデルによる一つの予測を掲載します。
 
 2027年の訪日外客数は約4,516万人（2026年年間推計4,209万人比約7.3%増）、旅行消費額は約10.17兆円です。
@@ -26,4 +28,11 @@
 - [検証結果](validation.csv)
 - [予測コード](predict.py)
 
-numpy、pandas、statsmodelsをインストールし、`python single_forecast_2027/predict.py` を実行。
+リポジトリのルートで以下を実行。
+
+```bash
+python -m pip install -r single_forecast_2027/requirements.txt
+python single_forecast_2027/predict.py
+```
+
+コードには01〜09の章見出しを付け、入力・学習・検証・予測・消費額計算・出力の順に整理。
