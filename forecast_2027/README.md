@@ -1,4 +1,6 @@
-# Japan inbound demand forecast 2027
+# Japan inbound demand forecast 2027 (historical revision)
+
+See [the revised market-level analysis](../forecast_2027_revised/README.md) for the current planning outlook.
 
 As of 1 December 2026. Source: Japan National Tourism Organization (JNTO), [monthly arrivals by nationality, 18 November 2026 vintage](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf), pp. 1–4. Monthly total and China rows were transcribed; 2023–2025 annual sums match the published totals. 2026 Jan–Oct monthly sum is 34,642,960; published rounded cumulative total is 34,643,000. September and October 2026 are preliminary, earlier 2026 months provisional. Arrivals are not unique leisure tourists.
 
@@ -23,7 +25,7 @@ The 2026 seasonal-naive full-year estimate is 41.78 million (Jan–Oct actual an
 
 ## Reproduce
 
-Run `python forecast_2027.py` in this directory after installing numpy, pandas and statsmodels. Prophet is optional and was not installed in the execution environment for these results. The original forecast_model.py remains unchanged. Full country-level forecasts and Tableau updates are pending.
+Run `python forecast_2027.py` in this directory after installing numpy, pandas and statsmodels. Prophet is optional and was not installed in the execution environment for these results. The original forecast_model.py remains unchanged. Full country-level forecasts remain incomplete.
 
 - [Input data](monthly_total_china.csv)
 - [Forecast by month](forecast.csv)
