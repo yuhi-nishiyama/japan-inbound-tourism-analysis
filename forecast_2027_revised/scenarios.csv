@@ -1,0 +1,181 @@
+scenario,date,market,arrivals
+baseline,2027-01-01,china,385519
+baseline,2027-01-01,korea,1176089
+baseline,2027-01-01,other,1341722
+baseline,2027-01-01,taiwan,694551
+baseline,2027-01-01,total,3597881
+baseline,2027-02-01,china,396511
+baseline,2027-02-01,korea,1086381
+baseline,2027-02-01,other,1290336
+baseline,2027-02-01,taiwan,693620
+baseline,2027-02-01,total,3466848
+baseline,2027-03-01,china,291686
+baseline,2027-03-01,korea,795612
+baseline,2027-03-01,other,1878515
+baseline,2027-03-01,taiwan,653346
+baseline,2027-03-01,total,3619159
+baseline,2027-04-01,china,330776
+baseline,2027-04-01,korea,878579
+baseline,2027-04-01,other,1839532
+baseline,2027-04-01,taiwan,643477
+baseline,2027-04-01,total,3692364
+baseline,2027-05-01,china,313123
+baseline,2027-05-01,korea,951328
+baseline,2027-05-01,other,1679001
+baseline,2027-05-01,taiwan,616804
+baseline,2027-05-01,total,3560256
+baseline,2027-06-01,china,340803
+baseline,2027-06-01,korea,787151
+baseline,2027-06-01,other,1350355
+baseline,2027-06-01,taiwan,670445
+baseline,2027-06-01,total,3148754
+baseline,2027-07-01,china,428296
+baseline,2027-07-01,korea,894715
+baseline,2027-07-01,other,1355493
+baseline,2027-07-01,taiwan,763806
+baseline,2027-07-01,total,3442310
+baseline,2027-08-01,china,418189
+baseline,2027-08-01,korea,850493
+baseline,2027-08-01,other,1164494
+baseline,2027-08-01,taiwan,666012
+baseline,2027-08-01,total,3099188
+baseline,2027-09-01,china,430800
+baseline,2027-09-01,korea,842300
+baseline,2027-09-01,other,1235000
+baseline,2027-09-01,taiwan,595600
+baseline,2027-09-01,total,3103700
+baseline,2027-10-01,china,379500
+baseline,2027-10-01,korea,1035800
+baseline,2027-10-01,other,1862600
+baseline,2027-10-01,taiwan,634600
+baseline,2027-10-01,total,3912500
+baseline,2027-11-01,china,562184
+baseline,2027-11-01,korea,824567
+baseline,2027-11-01,other,1588004
+baseline,2027-11-01,taiwan,542904
+baseline,2027-11-01,total,3517659
+baseline,2027-12-01,china,330435
+baseline,2027-12-01,korea,974239
+baseline,2027-12-01,other,1724708
+baseline,2027-12-01,taiwan,588409
+baseline,2027-12-01,total,3617791
+half recent YoY,2027-01-01,china,280058
+half recent YoY,2027-01-01,korea,1301785
+half recent YoY,2027-01-01,other,1386890
+half recent YoY,2027-01-01,taiwan,756183
+half recent YoY,2027-01-01,total,3724917
+half recent YoY,2027-02-01,china,288044
+half recent YoY,2027-02-01,korea,1202490
+half recent YoY,2027-02-01,other,1333775
+half recent YoY,2027-02-01,taiwan,755169
+half recent YoY,2027-02-01,total,3579477
+half recent YoY,2027-03-01,china,211894
+half recent YoY,2027-03-01,korea,880644
+half recent YoY,2027-03-01,other,1941754
+half recent YoY,2027-03-01,taiwan,711321
+half recent YoY,2027-03-01,total,3745614
+half recent YoY,2027-04-01,china,240291
+half recent YoY,2027-04-01,korea,972479
+half recent YoY,2027-04-01,other,1901459
+half recent YoY,2027-04-01,taiwan,700577
+half recent YoY,2027-04-01,total,3814805
+half recent YoY,2027-05-01,china,227467
+half recent YoY,2027-05-01,korea,1053003
+half recent YoY,2027-05-01,other,1735524
+half recent YoY,2027-05-01,taiwan,671537
+half recent YoY,2027-05-01,total,3687530
+half recent YoY,2027-06-01,china,247575
+half recent YoY,2027-06-01,korea,871279
+half recent YoY,2027-06-01,other,1395814
+half recent YoY,2027-06-01,taiwan,729938
+half recent YoY,2027-06-01,total,3244605
+half recent YoY,2027-07-01,china,311134
+half recent YoY,2027-07-01,korea,990339
+half recent YoY,2027-07-01,other,1401125
+half recent YoY,2027-07-01,taiwan,831583
+half recent YoY,2027-07-01,total,3534181
+half recent YoY,2027-08-01,china,303791
+half recent YoY,2027-08-01,korea,941391
+half recent YoY,2027-08-01,other,1203696
+half recent YoY,2027-08-01,taiwan,725111
+half recent YoY,2027-08-01,total,3173990
+half recent YoY,2027-09-01,china,312953
+half recent YoY,2027-09-01,korea,932322
+half recent YoY,2027-09-01,other,1276576
+half recent YoY,2027-09-01,taiwan,648451
+half recent YoY,2027-09-01,total,3170302
+half recent YoY,2027-10-01,china,275686
+half recent YoY,2027-10-01,korea,1146503
+half recent YoY,2027-10-01,other,1925303
+half recent YoY,2027-10-01,taiwan,690912
+half recent YoY,2027-10-01,total,4038404
+half recent YoY,2027-11-01,china,408396
+half recent YoY,2027-11-01,korea,912694
+half recent YoY,2027-11-01,other,1641463
+half recent YoY,2027-11-01,taiwan,591079
+half recent YoY,2027-11-01,total,3553632
+half recent YoY,2027-12-01,china,240043
+half recent YoY,2027-12-01,korea,1078362
+half recent YoY,2027-12-01,other,1782769
+half recent YoY,2027-12-01,taiwan,640622
+half recent YoY,2027-12-01,total,3741797
+full recent YoY,2027-01-01,china,174598
+full recent YoY,2027-01-01,korea,1427482
+full recent YoY,2027-01-01,other,1432059
+full recent YoY,2027-01-01,taiwan,817815
+full recent YoY,2027-01-01,total,3851953
+full recent YoY,2027-02-01,china,179576
+full recent YoY,2027-02-01,korea,1318598
+full recent YoY,2027-02-01,other,1377213
+full recent YoY,2027-02-01,taiwan,816718
+full recent YoY,2027-02-01,total,3692106
+full recent YoY,2027-03-01,china,132102
+full recent YoY,2027-03-01,korea,965677
+full recent YoY,2027-03-01,other,2004993
+full recent YoY,2027-03-01,taiwan,769297
+full recent YoY,2027-03-01,total,3872069
+full recent YoY,2027-04-01,china,149805
+full recent YoY,2027-04-01,korea,1066378
+full recent YoY,2027-04-01,other,1963386
+full recent YoY,2027-04-01,taiwan,757676
+full recent YoY,2027-04-01,total,3937246
+full recent YoY,2027-05-01,china,141810
+full recent YoY,2027-05-01,korea,1154677
+full recent YoY,2027-05-01,other,1792046
+full recent YoY,2027-05-01,taiwan,726270
+full recent YoY,2027-05-01,total,3814804
+full recent YoY,2027-06-01,china,154346
+full recent YoY,2027-06-01,korea,955407
+full recent YoY,2027-06-01,other,1441273
+full recent YoY,2027-06-01,taiwan,789430
+full recent YoY,2027-06-01,total,3340457
+full recent YoY,2027-07-01,china,193971
+full recent YoY,2027-07-01,korea,1085963
+full recent YoY,2027-07-01,other,1446757
+full recent YoY,2027-07-01,taiwan,899360
+full recent YoY,2027-07-01,total,3626052
+full recent YoY,2027-08-01,china,189394
+full recent YoY,2027-08-01,korea,1032289
+full recent YoY,2027-08-01,other,1242898
+full recent YoY,2027-08-01,taiwan,784211
+full recent YoY,2027-08-01,total,3248791
+full recent YoY,2027-09-01,china,195105
+full recent YoY,2027-09-01,korea,1022344
+full recent YoY,2027-09-01,other,1318151
+full recent YoY,2027-09-01,taiwan,701302
+full recent YoY,2027-09-01,total,3236903
+full recent YoY,2027-10-01,china,171872
+full recent YoY,2027-10-01,korea,1257206
+full recent YoY,2027-10-01,other,1988007
+full recent YoY,2027-10-01,taiwan,747224
+full recent YoY,2027-10-01,total,4164308
+full recent YoY,2027-11-01,china,254608
+full recent YoY,2027-11-01,korea,1000821
+full recent YoY,2027-11-01,other,1694923
+full recent YoY,2027-11-01,taiwan,639254
+full recent YoY,2027-11-01,total,3589606
+full recent YoY,2027-12-01,china,149651
+full recent YoY,2027-12-01,korea,1182486
+full recent YoY,2027-12-01,other,1840831
+full recent YoY,2027-12-01,taiwan,692835
+full recent YoY,2027-12-01,total,3865803
