@@ -1,39 +1,70 @@
-# 2027 Japan inbound market outlook | 1 December 2026
+# 2027年 訪日観光市場・旅行消費額の見通し
+2026年12月1日｜速報版
 
-## Executive summary
+## 1. 分析結果の要約
 
-| Planning scenario | Arrivals | Travel spending (JPY trillion) |
+| 2027年の想定 | 訪日外客数 | 旅行消費額 |
 |---|---:|---:|
-| Latest seasonal level | 41.778m | 9.578 |
-| Half recent market YoY persists | 43.021m | 9.710 |
-| Full recent market YoY persists | 44.264m | 9.843 |
+| 直近12か月と同水準 | 4,177.8万人 | 9.578兆円 |
+| 国別成長率の半分が継続 | 4,302.1万人 | 9.710兆円 |
+| 国別成長率がそのまま継続 | 4,426.4万人 | 9.843兆円 |
 
-These are conditional sensitivities, not probability-weighted forecasts or statistical prediction intervals. Holding the middle arrival scenario fixed and changing effective spend per arrival by +/-5% yields JPY 9.22–10.20 trillion. Taiwan, Korea and the US are large spending-market opportunities. China requires separate monitoring. The model does not estimate individual businesses' revenue.
+中間ケースで消費水準が5%上下すると、旅行消費額は9.22〜10.20兆円となります。台湾・韓国・米国は消費市場の重点候補で、中国は別途動向を確認する必要があります。これらは仮定別の試算であり、統計的な予測区間ではありません。個別企業の売上を直接予測するものでもありません。
 
-## Inputs and sources
+## 2. 使用したデータと出典
 
-- [JNTO monthly market tables, 18 November 2026](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf), pages 1–2: 2025 annual totals and Oct–Dec observations; 2026 Jan–Oct cumulative arrivals and October arrivals. Recent figures are provisional/preliminary. Arrivals are visits, not unique people.
-- [Japan Tourism Agency, 2025 Q4 final](https://www.mlit.go.jp/kankocho/content/002020050.pdf), [2026 Q1 second preliminary](https://www.mlit.go.jp/kankocho/content/002024442.pdf), [2026 Q2 second preliminary](https://www.mlit.go.jp/kankocho/content/002024946.pdf), [2026 Q3 first preliminary](https://www.mlit.go.jp/kankocho/content/002027752.pdf): total travel expenditure by market in units of JPY 100m (oku yen).
-- Quarterly national expenditure history: [JTA 2025 Q1](https://www.mlit.go.jp/kankocho/content/002020047.pdf), [Q2](https://www.mlit.go.jp/kankocho/content/002020048.pdf), [Q3](https://www.mlit.go.jp/kankocho/content/002020049.pdf), and Q4 above. Each includes the corresponding 2024 quarter.
-- 20 consistently reported markets plus a residual Other. Mexico, Nordic countries and Middle East are included in Other because separately published expenditure categories were added in 2026.
+- [日本政府観光局（JNTO）2026年11月18日公表の市場別月次統計](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf)（1〜2ページ）：2025年の年間・10〜12月実績、2026年1〜10月累計・10月実績。最新値は推計・暫定値を含みます。訪日外客数は訪問回数ベースであり、重複のない人数ではありません。
+- 観光庁の市場別旅行消費額：[2025年10〜12月期確報](https://www.mlit.go.jp/kankocho/content/002020050.pdf)、[2026年1〜3月期第2次速報](https://www.mlit.go.jp/kankocho/content/002024442.pdf)、[4〜6月期第2次速報](https://www.mlit.go.jp/kankocho/content/002024946.pdf)、[7〜9月期第1次速報](https://www.mlit.go.jp/kankocho/content/002027752.pdf)。単位は億円。
+- 全国の四半期別消費額：[2025年1〜3月期](https://www.mlit.go.jp/kankocho/content/002020047.pdf)、[4〜6月期](https://www.mlit.go.jp/kankocho/content/002020048.pdf)、[7〜9月期](https://www.mlit.go.jp/kankocho/content/002020049.pdf)、10〜12月期（上記）。各資料に対応する2024年の実績も掲載されています。
+- 対象は継続的に比較できる20の国・地域とその他市場。メキシコ・北欧・中東は2026年から個別の消費額区分が追加されたため、その他に含めています。
 
-## Model choice
+## 3. 予測手法の選定理由と精度検証
 
-National arrivals: the [December business validation](../business_analysis_2026_12/validation.csv) uses 2025 and 2026 Jan–Oct fixed-origin evaluation. Seasonal naive achieves 14.78% and 4.78% MAPE; ETS 8.84% and 7.83%; SARIMA nonconvergent and 10.69%; segmented Ridge 24.47% and 37.20%. Seasonal naive is the conservative planning baseline because of its recent performance and explicit seasonality, not because it dominates every period. ETS remains a growth comparator. National history covers Jan 2015–Oct 2026; seasonal naive, ETS and SARIMA use post-2022 data, while segmented Ridge uses 2015–19 and 2023 onward. Prior selection is retrospective.
+平均絶対パーセント誤差（MAPE）とは、予測値が実績値から平均で何％ずれたかを示す指標です。小さいほど高精度です。
 
-National expenditure: quarterly seasonal naive has MAPE 15.73% (2025 Q1–Q3) and 1.97% (2026 Q1–Q3). Extrapolating the 2024–2025 annual growth rate gives 14.07% MAPE in 2026. Quarterly seasonal naive is a simple benchmark (9.5893 trillion yen for 2027). Only three quarters are evaluated per year; no independent final test. The joint bottom-up scenario has not separately been validated.
+### 全国の訪日外客数
+2025年と2026年の1〜10月を評価対象とし、それぞれ前年12月までのデータのみで予測しました。
 
-## Market scenario method
+| 手法 | 2025年の誤差 | 2026年の誤差 |
+|---|---:|---:|
+| 前年同月の実績（採用した基準） | 14.78% | 4.78% |
+| 指数平滑法（ETS） | 8.84% | 7.83% |
+| 季節性時系列モデル（SARIMA） | 推定できず | 10.69% |
+| コロナ前後を分けた回帰モデル（Ridge） | 24.47% | 37.20% |
 
-For each market, the baseline repeats arrivals observed in November 2025–October 2026. Multiply that total by (1 + factor * Jan–Oct 2026 YoY growth), where factor = 0, 0.5, or 1. These factors are judgmental planning assumptions, not fitted parameters. Compute effective spending intensity as total expenditure over October 2025–September 2026 divided by JNTO arrivals in the same period. It is an aggregate planning ratio, not the official general-visitor spend statistic. Multiply 2027 arrivals by the effective intensity and sum markets. The arrival baseline and the spending intensity window differ by one month due to release timing; each ratio itself uses matching periods.
+前年同月予測を採用する理由は、直近の検証で誤差が最小であり、季節性も維持できるためです。すべての期間で最良という意味ではありません。指数平滑法は2025年の検証では最良で、成長を想定する際の参考とします。
 
-No future currency, aviation, prices or policy changes are incorporated. National totals are reconciled by construction. The original Prophet model is preserved; no new Prophet result is claimed. A fully validated market-specific forecast requires longer monthly histories, and country-level expenditure forecasts need additional quarters.
+全国の月次データは2015年1月〜2026年10月の142か月分。前年同月予測・指数平滑法・季節性時系列モデルは2023年以降の46か月を対象とし、回帰モデルは2015〜2019年と2023年以降を使用します。モデル選定は事後的です。[検証データ](../business_analysis_2026_12/validation.csv)。
 
-## Reproduce
+### 全国の旅行消費額
+対象は2024年1〜3月期から2026年7〜9月期までの11四半期。
 
-Install pandas and numpy; run `python market_outlook.py` in this directory.
-- [Market inputs](market_inputs.csv)
-- [All market scenarios](market_forecasts.csv)
-- [Spending sensitivity matrix](scenario_matrix.csv)
-- [Quarterly spending data](spending_quarterly.csv)
-- [Spending validation](spending_validation.csv)
+| 手法 | 2025年1〜9月の誤差 | 2026年1〜9月の誤差 |
+|---|---:|---:|
+| 前年の同じ四半期（採用した基準） | 15.73% | 1.97% |
+| 前年の年間成長率が続くと仮定 | 未評価 | 14.07% |
+
+直近の検証では前年同期予測が良好だったため基準に採用します。全国の消費額を直接推計した場合は9.5893兆円です。ただし各年3四半期のみの評価であり、独立した最終テストは未実施です。国別の外客数・消費額を組み合わせた試算も別途検証が必要です。
+
+## 4. 国別市場規模の計算方法
+
+国・地域ごとに以下の式で算出します。
+
+- 外客数＝直近12か月（2025年11月〜2026年10月）の実績 ×（1＋2026年1〜10月の前年同期比成長率 × 継続係数）
+- 継続係数は0、0.5、1。事業計画のために設定した仮定で、学習によって求めた値ではありません。
+- 消費強度＝2025年10月〜2026年9月の旅行消費総額 ÷ 同じ期間の訪日外客数。公式の一般客1人当たり旅行支出とは異なる分析用指標です。
+- 2027年旅行消費額＝2027年訪日外客数 × 消費強度。国別に計算した値を合計して全国値を算出します。
+
+公表時期の違いにより外客数の基準期間と消費強度の期間は1か月異なります。消費強度の分子・分母は同一期間です。
+
+## 5. 分析上の制約と今後の課題
+為替・航空便の供給・物価・政策の将来変化は考慮していません。当初のProphetモデルは保存していますが、最新の再評価は行っていません。国別の予測モデルの精度検証には、より長期の月次データと消費額の四半期データが必要です。
+
+## 6. 分析を再現する方法
+pandasとnumpyをインストールし、このフォルダで `python market_outlook.py` を実行します。
+
+- [国別の入力データ](market_inputs.csv)
+- [国別市場の試算結果](market_forecasts.csv)
+- [消費水準の変化に応じた試算](scenario_matrix.csv)
+- [四半期別旅行消費額](spending_quarterly.csv)
+- [消費額予測の検証結果](spending_validation.csv)
