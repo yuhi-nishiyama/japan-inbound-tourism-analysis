@@ -13,6 +13,12 @@ Official JNTO data show 34.643 million arrivals in January–October 2026 (-2.5%
 
 Source: [Japan National Tourism Organization (JNTO)](https://www.jnto.go.jp/news/press/20261118_monthly.html). 2026 data are preliminary/provisional. The previous Prophet forecast has not yet been re-estimated; its numerical accuracy against the new observations remains unverified.
 
+## 2027 forecast — December 2026 update
+
+Using official JNTO monthly arrivals for January 2023–October 2026, the latest validation favors a conservative seasonal-naive baseline of **41.78 million arrivals in 2027** (2026 full-year estimate: 41.78 million). SARIMA estimates 43.05 million and ETS 45.57 million. Recent YoY and a flat-China/growing-ex-China scenario give illustrative values of 39.68 and 46.70 million, not confidence bounds. Prophet was unavailable in this execution environment; the original Prophet model is preserved.
+
+[Forecast methodology, monthly results, validation and reproducible code](forecast_2027/README.md).
+
 ## Tools
 - BigQuery (data extraction)
 - Python (forecasting with Prophet)
