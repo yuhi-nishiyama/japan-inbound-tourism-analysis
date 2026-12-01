@@ -1,3 +1,5 @@
+# 過去の分析：初回の2027年予測（最新版は single_forecast_2027/predict.py）
+# 01. ライブラリ・入力データ
 import warnings
 from pathlib import Path
 import numpy as np
@@ -9,6 +11,8 @@ ROOT=Path(__file__).resolve().parent
 D=pd.read_csv(ROOT/'monthly_total_china.csv',parse_dates=['date']).set_index('date').asfreq('MS')
 y=D.total.astype(float)
 
+
+# 02. 比較する予測手法の定義
 def predict(s,h,method):
     s=s.astype(float)
     if method=='Seasonal naive': return np.resize(s.iloc[-12:].values,h)
@@ -27,6 +31,8 @@ def predict(s,h,method):
         return model.predict(model.make_future_dataframe(periods=h,freq='MS')).yhat.tail(h).values
     raise ValueError(method)
 
+
+# 03. 過去実績を使ったモデル比較
 methods=['Seasonal naive','Recent YoY','SARIMA','ETS','Prophet']
 rows=[]
 for cutoff in ['2024-12-01','2025-12-01']:
@@ -40,9 +46,13 @@ for cutoff in ['2024-12-01','2025-12-01']:
     c=D.china.loc[:cutoff]; other=train-c
     p=predict(c,len(actual),'Recent YoY')+predict(other,len(actual),'Recent YoY')
     rows.append([cutoff,'Split recent YoY',len(actual),np.mean(abs(p/actual.values-1))*100,np.mean(abs(p-actual.values)),'ok'])
+
+# 04. 予測精度を集計・保存
 validation=pd.DataFrame(rows,columns=['train_end','model','months','MAPE','MAE','status'])
 validation.to_csv(ROOT/'validation.csv',index=False)
 print(validation.to_string(index=False))
+
+# 05. 2027年までの予測とシナリオの出力
 idx=pd.date_range(y.index[-1]+pd.offsets.MonthBegin(), '2027-12-01',freq='MS')
 forecasts=pd.DataFrame(index=idx)
 for m in methods:
