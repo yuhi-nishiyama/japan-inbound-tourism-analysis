@@ -1,53 +1,57 @@
-# Japan Inbound Tourism Analysis
+# 訪日外国人観光市場の分析・2027年需要予測
 
-## Overview
-Independent, data-driven analysis of Japan's inbound tourism market, source-market opportunities, and demand planning for 2027. The project supports business decisions through reproducible Python analysis and company-facing PDF reports.
+## 分析の目的
+公開統計を使用して、日本の訪日観光市場の成長性、国・地域別の市場機会、2027年の需要と旅行消費額を分析します。企業の集客戦略・事業計画に役立つ情報を提供する独立研究です。
 
-## Latest findings (1 December 2026)
-JNTO reported 34.643 million arrivals in January–October 2026 (-2.5% YoY), despite October reaching 3.913 million (+0.4%). Excluding China, cumulative arrivals increased 13.1%. South Korea (+21.4%) and Taiwan (+17.7%) offset part of China's decline (-54.7%).
+## 最新の分析結果（2026年12月1日）
+2026年1〜10月の訪日外客数は3,464.3万人（前年同期比2.5%減）。中国を除くと13.1%増加しました。韓国は21.4%増、台湾は17.7%増、中国は54.7%減です。10月単月は391.3万人（0.4%増）でした。
 
-Source: [JNTO, November 18, 2026 release](https://www.jnto.go.jp/news/press/20261118_monthly.html). The latest observations are provisional/preliminary.
+出典：[日本政府観光局（JNTO）2026年11月18日発表](https://www.jnto.go.jp/news/press/20261118_monthly.html)。最新値には速報・暫定値を含みます。
 
-## Integrated 2027 arrivals and spending outlook (latest)
+## 2027年の訪日外客数と旅行消費額
+20の国・地域とその他市場について、日本政府観光局と観光庁の公式統計を組み合わせて推計しました。
 
-The [market outlook](market_outlook_2027/README.md) combines official JNTO and JTA statistics for 20 markets plus Other. The middle planning scenario yields **43.02 million arrivals and JPY 9.71 trillion travel spending**. The flat and full recent growth scenarios yield 41.78m / JPY 9.58tn and 44.26m / JPY 9.84tn respectively. These are conditional sensitivities, not prediction intervals.
+| 想定 | 訪日外客数 | 旅行消費額 |
+|---|---:|---:|
+| 直近12か月と同水準 | 4,178万人 | 9.58兆円 |
+| 国別成長率の半分が継続 | 4,302万人 | 9.71兆円 |
+| 国別成長率がそのまま継続 | 4,426万人 | 9.84兆円 |
 
-- [Market-level forecast and spending CSV](market_outlook_2027/market_forecasts.csv)
-- [Scenario assumptions and spending sensitivity](market_outlook_2027/scenario_matrix.csv)
-- [Model choice and data sources](market_outlook_2027/README.md)
-- [Reproducible Python code](market_outlook_2027/market_outlook.py)
+上記は条件別の試算であり、確率的な予測区間ではありません。全国の外客数は前年同月予測、消費額は前年の同じ四半期を基準とします。国別の消費額は、同じ期間の消費総額を外客数で割った分析用指標を利用します。国別の統合モデルの精度検証は今後の課題です。
 
-National arrivals baseline: seasonal naive; national expenditure benchmark: quarterly seasonal naive. Market spending scenarios apply matched-period effective spending intensity to arrivals. Full validation of the joint market model remains future work.
+- [最新の市場分析・予測モデルの選定理由・データ出典](market_outlook_2027/README.md)
+- [国別の外客数・消費額の試算データ](market_outlook_2027/market_forecasts.csv)
+- [条件別の試算結果](market_outlook_2027/scenario_matrix.csv)
+- [再現用Pythonコード](market_outlook_2027/market_outlook.py)
 
-## Earlier 2027 revised demand outlook
-Using 46 months of official monthly data (Jan 2023–Oct 2026), we evaluated seasonal naive, ETS, SARIMA and Ridge regression by national and source-market time series.
+## 予測手法の比較
+最新の比較では、2025年と2026年の1〜10月を同条件で評価しました。平均絶対パーセント誤差（MAPE）は小さいほど高精度です。
 
-| National model | 2025 MAPE | 2026 Jan–Oct MAPE | 2027 |
-|---|---:|---:|---:|
-| Seasonal naive | 13.40% | 4.78% | 41.78m |
-| ETS | 9.82% | 7.83% | 45.57m |
-| SARIMA | nonconvergent | 10.69% | 43.05m |
-| Ridge | 27.66% | 36.43% | 56.69m |
+| 予測手法 | 2025年 | 2026年 |
+|---|---:|---:|
+| 前年同月の実績（基準） | 14.78% | 4.78% |
+| 指数平滑法（ETS） | 8.84% | 7.83% |
+| 季節性時系列モデル（SARIMA） | 推定できず | 10.69% |
+| コロナ前後を分けた回帰モデル（Ridge） | 24.47% | 37.20% |
 
-Seasonal naive is the conservative national planning baseline. ETS is a stable candidate for South Korea, Taiwan and other markets. China requires scenario analysis because forecast errors are large. The reconciled market scenarios yield 41.78m, 43.01m and 44.24m arrivals; these are sensitivities, not statistical prediction intervals. Selection is retrospective, so validation errors are not independent final test results.
+[最新の検証結果](business_analysis_2026_12/validation.csv)。全国の月次データは2015年1月〜2026年10月を確認しましたが、モデルごとに学習期間は異なります。直近の検証誤差と季節性を踏まえて前年同月予測を保守的な基準とし、指数平滑法を成長ケースの参考としています。
 
-- [Revised analysis, methodology and market scenarios](forecast_2027_revised/README.md)
-- [Python code](forecast_2027_revised/reanalysis.py)
-- [Source data](forecast_2027_revised/monthly_markets.csv)
-- [Validation results](forecast_2027_revised/validation.csv)
-- [Monthly forecasts](forecast_2027_revised/forecast.csv)
-- [Scenario data](forecast_2027_revised/scenarios.csv)
-- [October 2026 market comparison](updates/2026-10.md)
+## 企業への提案
+韓国・台湾での集客施策を優先的に検討し、米国など消費市場の大きな国も評価します。インド・メキシコは成長市場の候補、中国は別途動向を確認する対象です。外客数や旅行消費額だけでは個別企業の利益や広告効果を判断できません。
 
-## Business use
-Prioritize acquisition experiments in South Korea and Taiwan, diversify source-market exposure and track China separately. Evaluate India and Mexico as smaller growth markets. Arrival volume alone does not establish customer profitability.
+## 分析の流れ
+日本政府観光局・観光庁の公式統計 → Python（pandas、statsmodels、scikit-learn） → 集計データ・分析結果 → 企業向けPDFレポート。
 
-## Tools and data flow
-JNTO official statistics → Python (pandas, statsmodels, scikit-learn) → reproducible CSV analysis and business PDF report. Historical BigQuery extraction SQL is retained.
+## 過去の分析・参考資料
+- [以前の国別需要予測とモデル比較（英語）](forecast_2027_revised/README.md)
+- [以前の予測コード](forecast_2027_revised/reanalysis.py)
+- [月次データ](forecast_2027_revised/monthly_markets.csv)
+- [検証結果](forecast_2027_revised/validation.csv)
+- [月別予測結果](forecast_2027_revised/forecast.csv)
+- [国別シナリオ](forecast_2027_revised/scenarios.csv)
+- [2026年10月の国別比較（英語）](updates/2026-10.md)
+- [当初のProphetコード](forecast_model.py)
+- [当初のSQL](data_extraction.sql)
+- [以前の2027年予測（英語）](forecast_2027/README.md)
 
-## Historical work
-- [Original Prophet pipeline](forecast_model.py)
-- [Historical SQL](data_extraction.sql)
-- [Earlier 2027 forecast](forecast_2027/README.md)
-
-The old forecast is retained for comparison, not presented as the current estimate. Prophet was not installed for the revised analysis. Full country-level forecasts, independent holdout evaluation, and external drivers remain future work.
+過去の分析は比較・再現性のために保存しています。最新分析ではProphetは未評価です。すべての国別予測の精度検証、独立テスト、外部要因の反映は今後の課題です。
