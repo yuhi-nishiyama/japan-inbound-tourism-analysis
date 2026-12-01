@@ -1,0 +1,67 @@
+name: Japan inbound tourism analysis
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tourism-analysis.yml'
+  schedule:
+    - cron: '37 2 25 * *'
+permissions:
+  contents: read
+concurrency:
+  group: tourism-analysis
+  cancel-in-progress: false
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install model dependencies
+        run: python -m pip install -r single_forecast_2027/requirements.txt
+      - name: Reproduce forecast from saved input CSVs
+        run: python single_forecast_2027/predict.py
+      - name: Check official statistics connectivity
+        run: |
+          mkdir -p generated
+          python - <<'PY'
+          import socket, urllib.request, json, datetime
+          from pathlib import Path
+          urls = {
+              'JNTO': 'https://www.jnto.go.jp/statistics/data/visitors-statistics/',
+              'Japan Tourism Agency': 'https://www.mlit.go.jp/kankocho/siryou/toukei/syouhityousa.html',
+          }
+          result = {'checked_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'sources': {}}
+          for name, url in urls.items():
+              try:
+                  host = urllib.request.urlparse(url).hostname
+                  socket.getaddrinfo(host, 443)
+                  req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                  with urllib.request.urlopen(req, timeout=45) as response:
+                      result['sources'][name] = {'status': response.status, 'url': response.url}
+              except Exception as exc:
+                  result['sources'][name] = {'error': str(exc)}
+          result['note'] = 'Connectivity check only. Forecast inputs remain the stored snapshot; no new statistics have been imported.'
+          Path('generated/source_status.json').write_text(json.dumps(result, indent=2))
+          print(json.dumps(result, indent=2))
+          if any('error' in x for x in result['sources'].values()):
+              raise SystemExit('At least one official source was unreachable')
+          PY
+      - name: Upload forecast and connectivity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tourism-analysis
+          path: |
+            single_forecast_2027/validation.csv
+            single_forecast_2027/monthly_forecast.csv
+            single_forecast_2027/market_forecast.csv
+            generated/
+          if-no-files-found: warn
+          retention-days: 30
