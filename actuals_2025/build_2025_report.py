@@ -1,5 +1,8 @@
-"""2025 Japan inbound tourism: selected official Excel sheets -> CSV -> analysis."""
+"""2025 Japan inbound tourism: official Excel + final spending CSV -> analysis."""
+from argparse import ArgumentParser
 from pathlib import Path
+from decimal import Decimal, ROUND_HALF_UP
+from html import escape
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -115,8 +118,111 @@ def analyze():
     print(f"General visitor spending per trip: {national['total']:,.2f} yen")
     print(f"Top three categories: {breakdown.loc[['lodging', 'shopping', 'food'], 'share_pct'].sum():.2f}%")
 
+
+# 5. Rebuild the public report using all-visitor totals and general-only unit costs.
+def rounded(value):
+    return Decimal(str(value)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+
+def build_public_report():
+    source = pd.read_csv(ROOT / "data" / "spending_final_2025.csv").set_index("market", verify_integrity=True)
+    market = pd.read_csv(OUT / "market_analysis.csv").set_index("market", verify_integrity=True)
+    national = "全国籍・地域"
+    if set(source.index) != set(market.index) | {"その他"}:
+        raise ValueError("Final spending CSV markets do not match the Excel-based dataset")
+    if (source < 0).any().any() or source.isna().any().any():
+        raise ValueError("Final spending CSV contains invalid amounts")
+    row = source.loc[national]
+    total = int(row["spending_oku_yen"])
+    costs = {
+        "宿泊費": int(row["lodging_oku_yen"]),
+        "買い物代": int(row["shopping_oku_yen"]),
+        "飲食費": int(row["food_oku_yen"]),
+        "交通費": int(row["transport_oku_yen"]),
+        "娯楽等・その他": int(row["entertainment_oku_yen"] + row["other_oku_yen"]),
+    }
+    if total <= 0 or abs(sum(costs.values()) - total) > 3:
+        raise ValueError("Final category totals differ beyond published rounding")
+    share = {name: rounded(Decimal(amount) * 100 / total) for name, amount in costs.items()}
+    major = rounded(Decimal(sum(list(costs.values())[:3])) * 100 / total)
+    if total != 94549 or major != Decimal("85.5") or sum(share.values()) != Decimal("100.0"):
+        raise ValueError("2025 final-release checks failed")
+
+    spend = source.drop(index=[national, "その他"])["spending_oku_yen"].sort_values(ascending=False)
+    top3 = spend.head(3).index.tolist()
+    if top3 != ["中国", "台湾", "米国"]:
+        raise ValueError("Unexpected 2025 spending ranking")
+    by_person = market.loc[top3, ["lodging_yen", "shopping_yen", "food_yen"]]
+    best = by_person.idxmax()
+    visitors = int(market.loc[national, "annual_arrivals_all_visitors"])
+    high = market.drop(index=national)["spend_per_general_visitor_yen"].nlargest(3)
+
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1350" width="1200" height="1350" role="img" aria-labelledby="title"><title id="title">2025年 訪日外国人の旅行消費</title>']
+    font = "Noto Sans CJK JP, Noto Sans JP, Hiragino Sans, Yu Gothic, Meiryo, sans-serif"
+    ink, muted, teal, rule = "#112840", "#465c73", "#087e79", "#dce7ee"
+
+    def box(x,y,w,h,fill,r=0):
+        svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>')
+
+    def label(x,y,s,size=24,color=ink,bold=False,anchor="start"):
+        svg.append(f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{color}" font-weight="{700 if bold else 400}" text-anchor="{anchor}">{escape(str(s))}</text>')
+
+    box(0,0,1200,1350,"#eef4f8")
+    box(0,0,1200,277,ink)
+    label(66,57,"2025年通年確報  |  JAPAN INBOUND TOURISM",22,"#a8dfe1",True)
+    label(66,124,"訪日外国人は何にお金を使った？",50,"#ffffff",True)
+    label(66,177,"訪日外客数",20,"#d0dee7")
+    label(425,177,"旅行消費額",20,"#d0dee7")
+    label(807,177,"宿泊・買い物・飲食の割合",20,"#d0dee7")
+    label(66,237,f"{round(visitors/10000):,}万人",45,"#ffffff",True)
+    label(425,237,f"{total//10000}兆{total%10000:,}億円",45,"#ffffff",True)
+    label(807,237,f"{major}%",45,"#a8efeb",True)
+
+    box(52,304,1096,382,"#ffffff",22)
+    label(78,356,"旅行消費の内訳",35,bold=True)
+    label(78,394,"全訪日客の消費額に占める割合（クルーズ客を含む）",22,muted)
+    for i,(name,pct) in enumerate(share.items()):
+        y=421+i*47
+        label(80,y+23,name,22,bold=i<3)
+        box(302,y+5,620,18,"#e9eff4",9)
+        box(302,y+5,round(float(pct)*15.5,2),18,teal if i<3 else "#7993a8",9)
+        label(1091,y+24,f"{pct}%",27,bold=True,anchor="end")
+    label(1091,666,f"表示の合計：{sum(share.values())}%",19,muted,anchor="end")
+
+    box(52,708,1096,410,"#ffffff",22)
+    label(78,761,"消費総額上位3市場：1人当たりではどう違う？",33,bold=True)
+    label(78,802,"市場の選定は全訪日客の消費総額。表の金額は一般客1人・1回当たり（万円）。",21,muted)
+    for x,txt in zip([81,585,805,1034],["市場","宿泊費","買い物代","飲食費"]):
+        label(x,848,txt,23,bold=True,anchor="start" if x==81 else "middle")
+    for i,c in enumerate(top3):
+        y=870+i*51
+        box(75,y-1,1049,1,rule)
+        label(81,y+35,c,25,bold=True)
+        for x,k in zip([585,805,1034],by_person.columns):
+            winner=c==best[k]
+            if winner:
+                box(x-55,y+7,110,38,"#d7f3ef",11)
+            label(x,y+35,rounded(by_person.loc[c,k]/10000),25,teal if winner else ink,winner,"middle")
+    label(81,1061,f"3市場内では、宿泊費・飲食費は{best['lodging_yen']}、買い物代は{best['shopping_yen']}が最多。",24,teal,True)
+    totals_label = " ／ ".join(f"{name} {spend[name]//10000}兆{spend[name]%10000:,}億円" for name in top3)
+    label(81,1094, "旅行消費総額：" + totals_label,19,muted)
+
+    label(66,1164,"旅行1回当たりの消費が高い市場（一般客）",24,bold=True)
+    label(66,1201," ／ ".join(f"{name} {rounded(value/10000)}万円" for name,value in high.items()),29,teal,True)
+    box(66,1228,1068,1,"#b9cbd8")
+    label(66,1262,"国際旅客運賃は含まない。一般客はクルーズ客を除く。消費総額は観光庁の推計。",18,muted)
+    label(66,1293,"出典：JNTO 訪日外客数（2025年）／ 観光庁 インバウンド消費動向調査 2025年確報 図表3・参考2",18,muted)
+    svg.append('</svg>')
+    (OUT / "japan_inbound_2025_spending.svg").write_text("\n".join(svg)+"\n",encoding="utf-8")
+
+
 if __name__ == "__main__":
-    download()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="Reuse the saved source-sheet CSV files.")
+    if not parser.parse_args().offline:
+        download()
     unit = spending_data()
     arrivals_data(unit.loc[~unit.market.isin(["全国籍・地域","その他"]), "market"])
     analyze()
+    build_public_report()
+

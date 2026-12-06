@@ -6,21 +6,21 @@
 
 | 知りたいこと | 最初に見る資料 |
 |---|---|
-| **① 2025年：実際に何が起きた？** | [訪日消費の実績図（LinkedIn掲載版）](reports/japan-inbound-2025-top3-spending-revised.png) |
+| **① 2025年：実際に何が起きた？** | [訪日消費の実績図（確報・最新版）](actuals_2025/generated_csv/japan_inbound_2025_spending.svg) |
 | **② 2027年：訪日需要はどうなる？** | [企業向けの予測レポート（PDF・1ページ）](reports/japan-inbound-tourism-2027.pdf) |
 
 **①は公式統計の実績、②は独自モデルの予測です。** フォルダから探す必要はありません。再現方法は下の「分析の詳細・再現方法」へ。
 
 ## 2025年の訪日観光・消費実績（通年確報）
 
-[訪日消費の内訳と市場比較を見る（修正版・PNG）](reports/japan-inbound-2025-top3-spending-revised.png) ｜ [2025年の集計コード・入力データ・再現手順](actuals_2025/README.md)
+[訪日消費の内訳と市場比較を見る（最新版）](actuals_2025/generated_csv/japan_inbound_2025_spending.svg) ｜ [2025年の集計コード・入力データ・再現手順](actuals_2025/README.md)
 
 - 2025年の訪日外国人数は約4,268万人、旅行消費額は約9.45兆円。
 - 宿泊・買い物・飲食は全国の旅行消費額の上位3費目で、合計85.5%。
-- 交通費は10.0%。娯楽等サービス費とその他は、先に金額を合算してから割合を求めると4.5%（約4,294億円 ÷ 94,549億円）。5区分の表示値の合計は100.0%。
+- 交通費は10.0%。娯楽等サービス費とその他は、先に金額を合算してから割合を求めると4.5%（4,294億円 ÷ 94,549億円）。5区分の表示値の合計は100.0%。
 - 消費総額上位の中国・台湾・米国を比べると、滞在全体の1人当たり宿泊費・飲食費は米国が最多（約14.7万円・7.0万円）、買い物代は中国が最多（約9.1万円）。
 
-出典：[JNTO「訪日外客数」](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf)／[観光庁「インバウンド消費動向調査」2025年年次報告書（一般客・クルーズ客の費目別表）](https://www.mlit.go.jp/kankocho/content/002020010.pdf#page=22)。この図は2025年の実績で、下記の2027年予測とは別資料。
+出典：[JNTO「訪日外客数」](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf)／[観光庁「インバウンド消費動向調査」2025年確報（図表3）](https://www.mlit.go.jp/kankocho/content/002020046.pdf#page=2)／[観光庁 2025年のExcel（参考2）](https://www.mlit.go.jp/kankocho/content/002025515.xls)。消費総額と費目構成にはクルーズ客を含み、1人当たりの市場比較は一般客のみ。国際旅客運賃は含みません。過去の[LinkedIn掲載版PNG](reports/japan-inbound-2025-top3-spending-revised.png)は参照用に保存。
 
 ## 2027年の訪日観光市場予測
 
@@ -107,3 +107,4 @@
 
 - [日本政府観光局（JNTO）訪日外客統計](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf)
 - [観光庁 旅行消費額統計（各期の出典一覧）](single_forecast_2027/data/SOURCES.md)
+

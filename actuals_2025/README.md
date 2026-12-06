@@ -1,36 +1,29 @@
-# 2025年訪日観光分析：必要なExcelシートのみ取得
+# 2025年訪日観光分析：資料と再現手順
 
-Pythonは [build_2025_report.py](build_2025_report.py) 1本。
+[訪日消費の資料（最新版）](generated_csv/japan_inbound_2025_spending.svg) ｜ [Pythonコード](build_2025_report.py)
 
 ```bash
 pip install -r actuals_2025/requirements.txt
 python actuals_2025/build_2025_report.py
+# GitHubに保存したCSVを使って、ダウンロードせず再現する場合
+python actuals_2025/build_2025_report.py --offline
 ```
 
-| 公式Excel | 使用シート | 内容 |
-|---|---|---|
-| JNTO | 2025 | 月別・市場別訪日外客数 |
-| 観光庁 | 参考2 | 費目別1人1回当たり旅行消費単価（パッケージツアー参加費内訳含む） |
+## 何をどこから取得するか
 
-全シート探索は行わない。pd.read_excelでシート名を指定し、元のセルをCSVに保存してpd.read_csvで読み込む。観光庁の表は国別列を取り出し、費目を行から列へ整形する。公式表のタイトル・年・列・合計の整合性を確認する。
+| 指標 | 入力と対象 |
+|---|---|
+| 訪日外客数 | [JNTO Excel](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-5.xlsx)の「2025」シート。全訪日外客。 |
+| 消費総額・費目構成・消費総額上位市場 | [観光庁2025年確報の図表3（2ページ）](https://www.mlit.go.jp/kankocho/content/002020046.pdf#page=2)を転記した[出典付きCSV](data/spending_final_2025.csv)。クルーズ客を含む、単位は億円。 |
+| 市場別・費目別の1人当たり支出 | [観光庁 Excel](https://www.mlit.go.jp/kankocho/content/002025515.xls)の「参考2」。国内分のパッケージツアー費を含み、クルーズ客は除く。単位は円／人・回。 |
 
-## ファイル構成（CSV 6本）
+Pythonは1本。通常実行時は公式Excelの必要な2シートだけを取り込み、PDFを取得・解析しない。確報の消費総額は上記CSVから読む。一般客の単価と全外客数を掛けて総額を推定しない。外客数はこのJNTO版の42,683,301人、概数は4,268万人。観光庁の確報概要とは集計時点が異なるため、正確な人数は混用しない。
 
-| 種類 | CSV | 内容 |
-|---|---|---|
-| 元データ | [jnto_2025.csv](data/csv/jnto_2025.csv) | JNTOの2025年シート |
-| 元データ | [spending_reference2_2025.csv](data/csv/spending_reference2_2025.csv) | 観光庁の参考2シート |
-| 前処理 | [arrivals_monthly.csv](data/csv/arrivals_monthly.csv) | 月別・市場別訪日外客数 |
-| 前処理 | [general_per_visitor_yen.csv](data/csv/general_per_visitor_yen.csv) | 一般客の費目別旅行消費単価 |
-| 分析結果 | [market_analysis.csv](generated_csv/market_analysis.csv) | 年間外客数・消費単価・費目別比較を統合（全国行＋20市場） |
-| 分析結果 | [general_spending_mix.csv](generated_csv/general_spending_mix.csv) | 一般客の費目別支出・構成比 |
+## コードのどこで資料を作るか
 
-市場比較CSVの外客数は全訪日外客、消費単価は一般客の1人1回当たり。両者は集計対象が異なるため乗算して総額を求めない。全国行はランキング対象外。その他市場の単価は前処理CSVに保持する。
+- `download()`：公式Excelの2シートをCSV化。
+- `spending_data()`・`arrivals_data()`：市場名・費目・月別外客数を整形し、元表と照合。
+- `analyze()`：[市場別の年間外客数と単価](generated_csv/market_analysis.csv)、[一般客だけの費目構成](generated_csv/general_spending_mix.csv)を作成。
+- `build_public_report()`：確報CSVの全訪日客消費総額から費目の割合と上位市場を計算し、一般客の費目別単価を並べて公開用の図を生成。
 
-出典：[JNTO Excel](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-5.xlsx)（2025）、[観光庁 Excel](https://www.mlit.go.jp/kankocho/content/002025515.xls)（参考2）。過去の取得日時は[旧取得履歴](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/blob/562caf16093cf8fd2c14787be5ed1bad27e37a0b/actuals_2025/data/csv/sources.csv)で確認できる。実行日時はActions履歴に記録される。
-
-Actionsで成功後にCSVをコミットする。グラフPNGはActionsのArtifactsに出力する。PDFや手入力JSONは使用しない。
-
-**分析範囲の違い:** この2シートで算出できるのは訪日外客数、一般客の1人当たり旅行支出、一般客の費目別構成比と市場比較。全訪日客（クルーズ客を含む）の消費総額・国別総額はこの2シートに収録されていないため、このコードでは算出しない。一般客の消費単価とJNTOの全訪日外客数を掛け合わせて公式総額とすることはしない。旧公開PNGはreports/に保持し、旧SVG・CSVは[Git履歴](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/tree/562caf16093cf8fd2c14787be5ed1bad27e37a0b/actuals_2025/generated)から参照できる。旧レポートの全項目の再現には追加の公式総額データが必要。
-
-実際のシート見出しは前回Actionsのログで確認済み。新コードの全工程の実行結果はActionsで確認する。
+上位3費目が85.5%なのは、丸め前の金額を合算してから総額で割るため。娯楽等とその他も、先に金額を合算する。確報表では億円単位の丸めにより金額内訳と公式総額には僅かな差があるが、割合は公式総額を分母にし、図の5区分は100.0%。公開図と一般客だけの構成比は対象が異なるため、値を混用しない。
