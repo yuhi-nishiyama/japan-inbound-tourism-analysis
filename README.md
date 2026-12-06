@@ -13,7 +13,7 @@
 
 ## 2025年の訪日観光・消費実績（通年確報）
 
-[訪日消費の内訳と市場比較を見る（修正版・PNG）](reports/japan-inbound-2025-top3-spending-revised.png)
+[訪日消費の内訳と市場比較を見る（修正版・PNG）](reports/japan-inbound-2025-top3-spending-revised.png) ｜ [2025年の集計コード・入力データ・再現手順](actuals_2025/README.md)
 
 - 2025年の訪日外国人数は約4,268万人、旅行消費額は約9.45兆円。
 - 宿泊・買い物・飲食は全国の旅行消費額の上位3費目で、合計85.5%。
