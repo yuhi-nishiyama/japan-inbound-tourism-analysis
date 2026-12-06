@@ -1,19 +1,19 @@
 # 2025年 訪日観光・消費実績：公式データ→CSV→Pandas
 
-新しい再現用パイプラインでは、数値を手入力したJSONを使用しません。
+分析コードは [build_2025_report.py](build_2025_report.py) の1本です。
 
 ```bash
 pip install -r actuals_2025/requirements.txt
-python actuals_2025/fetch_official_data.py
-python actuals_2025/analyze_official_csv.py
+python actuals_2025/build_2025_report.py
 ```
 
-- 公式ExcelとPDFをHTTPでダウンロードし、元ファイルとURL・SHA256を保存します。
-- Excelの全シートを無加工に近いCSVとして保存し、シート名とファイルの対応表を作成します。
-- 分析用のCSVは、現時点では表構造を確認できた公式PDF（JNTO 2025年表・観光庁年次報告書 図表2-7、2-8、2-12）から機械抽出します。Excel実ファイルの表構造は未確認のため、Excel由来の分析とは区別します。
-- Pandasで月別→年別訪日客数、全国費目別合算・構成比、一般客の市場別消費総額・単価ランキング、主要3市場比較を算出します。
-- 国別総額は一般客のみ。クルーズ客の「その他」を個別国へ割り振らず、全国合計のみに加算します。
-- 公式資料がExcel/PDF配布のため、公開APIによる取得とは呼びません。表抽出・検証に失敗した場合はエラー終了し、旧JSONへフォールバックしません。
-- GitHub Actions: Official 2025 tourism CSV pipeline。取得できたCSV・分析結果は実行のArtifactsから取得できます。現時点では実ファイルを用いた実行検証は未完了です。
+1. 公式Excel・PDFをHTTPで自動取得し、元ファイルとURL・SHA256を保存。
+2. Excelの全シートをCSVへ変換し、公式PDFの表から分析用CSVを機械抽出。
+3. pandas.read_csvで分析用CSVを読み込み、年別訪日客数、費目別合算・構成比、一般客の国別消費総額・単価、主要3市場比較を集計。
+4. 集計結果CSV・Matplotlibグラフを出力。
 
-旧 `build_2025_report.py` と `source_data_2025.json` は公開済みレポートの履歴再現専用に残しています。新規分析には上記の2本を使用してください。
+入力CSVは `data/csv/`、出力は `generated_csv/`。GitHub Actionsで全処理が成功した場合は、検証済み入力・集計CSVをリポジトリに保存します。全Excelシートの変換CSVはActionsのArtifactsにあります。
+
+公開APIではなく、公式のExcel・PDF配布ファイルのHTTP取得です。分析用CSVは公式PDFの表から機械抽出します。全国消費額は一般客とクルーズ客の合計、国別消費額ランキングは一般客のみです。旧手入力JSONは使用しません。公開済みの旧PNG・SVG・CSVは履歴として残します。
+
+前回の実行ではダウンロードとExcelのCSV変換は成功しましたが、JNTO市場名の照合で失敗しました。今回、豪州の名称正規化と抽出の代替処理を追加しました。実データでの全工程の成功はActionsで確認してください。

@@ -4,12 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'actuals_2025/fetch_official_data.py'
-      - 'actuals_2025/analyze_official_csv.py'
+      - 'actuals_2025/build_2025_report.py'
       - 'actuals_2025/requirements.txt'
       - '.github/workflows/official-tourism-csv.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   official-csv:
     runs-on: ubuntu-latest
@@ -20,8 +19,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r actuals_2025/requirements.txt
-      - run: python actuals_2025/fetch_official_data.py
-      - run: python actuals_2025/analyze_official_csv.py
+      - run: python actuals_2025/build_2025_report.py
+      - name: Publish validated analysis input CSVs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f actuals_2025/data/csv/arrivals_monthly.csv actuals_2025/data/csv/general_per_visitor_yen.csv actuals_2025/data/csv/general_spending_oku_yen.csv actuals_2025/data/csv/cruise_spending_oku_yen.csv actuals_2025/data/csv/sources.csv
+          git add -f actuals_2025/generated_csv/*.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated official 2025 CSV data"
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
