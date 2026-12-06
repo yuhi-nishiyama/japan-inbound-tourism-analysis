@@ -1,0 +1,32 @@
+name: Official 2025 tourism CSV pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'actuals_2025/fetch_official_data.py'
+      - 'actuals_2025/analyze_official_csv.py'
+      - 'actuals_2025/requirements.txt'
+      - '.github/workflows/official-tourism-csv.yml'
+permissions:
+  contents: read
+jobs:
+  official-csv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r actuals_2025/requirements.txt
+      - run: python actuals_2025/fetch_official_data.py
+      - run: python actuals_2025/analyze_official_csv.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-2025-tourism-csv
+          path: |
+            actuals_2025/data/csv/
+            actuals_2025/generated_csv/
+          if-no-files-found: warn

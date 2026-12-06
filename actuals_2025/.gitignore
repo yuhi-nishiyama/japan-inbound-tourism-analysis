@@ -1,0 +1,4 @@
+data/raw/
+data/csv/
+generated_csv/
+__pycache__/
