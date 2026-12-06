@@ -20,9 +20,9 @@
 中国・韓国・台湾は個別予測。残りの17市場とその他は、残りの市場の予測を2025年11月〜2026年10月の外客数構成比で配分します。消費額は予測外客数に2025年10月〜2026年9月の同期間の旅行消費総額÷外客数を乗じます。消費単価は一定という仮定で、国別配分と消費額の予測精度は未検証です。中国の構造変化、為替、航空便、物価等により結果は変動し得ます。
 
 ## データと再現
-- [公式統計の出典](../market_outlook_2027/README.md)
-- [月次入力データ](../forecast_2027_revised/monthly_markets.csv)
-- [市場別入力データ](../market_outlook_2027/market_inputs.csv)
+- [公式統計の出典](data/SOURCES.md)
+- [月次入力データ](data/monthly_markets.csv)
+- [市場別入力データ](data/market_inputs.csv)
 - [国別消費額順の予測結果](market_forecast.csv)
 - [月別予測](monthly_forecast.csv)
 - [検証結果](validation.csv)

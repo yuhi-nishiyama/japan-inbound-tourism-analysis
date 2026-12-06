@@ -6,7 +6,7 @@ from statsmodels.tsa.holtwinters import ExponentialSmoothing
 P=Path(__file__).resolve().parent
 
 # 02. 月次データの読み込み・4市場への分割
-D=pd.read_csv(P.parent/'forecast_2027_revised/monthly_markets.csv',parse_dates=['date']).set_index('date').asfreq('MS')
+D=pd.read_csv(P/'data/monthly_markets.csv',parse_dates=['date']).set_index('date').asfreq('MS')
 D['other']=D.total-D[['china','korea','taiwan']].sum(axis=1)
 groups=['china','korea','taiwan','other']
 
@@ -29,7 +29,7 @@ idx=pd.date_range('2026-11-01','2027-12-01',freq='MS')
 f=pd.DataFrame({m:ets(D[m],len(idx)) for m in groups},index=idx); f['total']=f.sum(axis=1); f.to_csv(P/'monthly_forecast.csv',index_label='date')
 
 # 06. 国別の消費額・外客数データを準備
-r=pd.read_csv(P.parent/'market_outlook_2027/market_inputs.csv').set_index('market'); d=r.drop('Total').copy(); d.loc['Other']=r.loc['Total']-d.sum()
+r=pd.read_csv(P/'data/market_inputs.csv').set_index('market'); d=r.drop('Total').copy(); d.loc['Other']=r.loc['Total']-d.sum()
 d['ltm_arrivals']=d.ytd_oct_2026+d.nov_2025+d.dec_2025
 d['matched_arrivals']=d.ltm_arrivals+d.oct_2025-d.oct_2026
 d['spend_per_arrival']=d.filter(regex='^spend_').sum(axis=1)*1e8/d.matched_arrivals

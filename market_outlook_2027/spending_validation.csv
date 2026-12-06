@@ -1,4 +1,0 @@
-year,method,MAPE,WAPE
-2025,Quarterly seasonal naive,15.732113,15.805287
-2026,Quarterly seasonal naive,1.966568,1.904384
-2026,Prior annual growth extrapolation,14.069716,14.142073
