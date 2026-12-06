@@ -43,8 +43,8 @@ python single_forecast_2027/predict.py
 | 内容 | ファイル |
 |---|---|
 | 2026年10月までの市場比較 | [分析結果](../updates/2026-10.md) |
-| 最初のProphet予測 | [Python](../forecast_model.py) |
-| BigQueryによる抽出 | [SQL](../data_extraction.sql) |
+| 最初のProphet予測 | [Python（履歴）](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/blob/0a8babba4cae965bc7e3b731c34586a27b3eb4c3/forecast_model.py) |
+| BigQueryによる抽出 | [SQL（履歴）](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/blob/0a8babba4cae965bc7e3b731c34586a27b3eb4c3/data_extraction.sql) |
 | 初回の2027年モデル比較 | [初版の履歴](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/tree/96c4d77e9acf0609400e1fa8c415099bd18fa34a/forecast_2027) |
 | 国別モデルの再比較 | [旧版の履歴](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/tree/0e3cb45b4d96a03de41aa74864bcf2a5a0e66ccd/forecast_2027_revised) |
 | 長期データでの検証 | [CSV](../business_analysis_2026_12/validation.csv) |
