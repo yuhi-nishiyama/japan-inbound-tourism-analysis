@@ -1,4 +1,6 @@
 # 2027年 訪日観光市場・旅行消費額の見通し
+
+**過去のシナリオ分析です。** 公開中の予測は[現行版](../single_forecast_2027/README.md)へ。旧版の国別予測結果は履歴から参照できます。
 2026年12月1日｜速報版
 
 ## 1. 分析結果の要約
@@ -64,7 +66,7 @@
 pandasとnumpyをインストールし、このフォルダで `python market_outlook.py` を実行します。
 
 - [国別の入力データ](market_inputs.csv)
-- [国別市場の試算結果](market_forecasts.csv)
+- [国別市場の試算結果](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/blob/46caa3d1ffbf6ab7c6722ac1105c4d44a62fb57e/market_outlook_2027/market_forecasts.csv)
 - [消費水準の変化に応じた試算](scenario_matrix.csv)
 - [四半期別旅行消費額](spending_quarterly.csv)
 - [消費額予測の検証結果](spending_validation.csv)

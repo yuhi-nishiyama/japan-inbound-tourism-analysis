@@ -1,5 +1,7 @@
 # Japan inbound tourism: revised 2027 demand outlook
 
+**Historical model comparison.** For the published forecast, see [the current version](../single_forecast_2027/README.md). Links to prior outputs point to the commit that preserves them.
+
 As of 1 December 2026. Source: Japan National Tourism Organization (JNTO), [monthly arrivals by market, November 18 release](https://www.jnto.go.jp/statistics/data/_files/20261118_1615-4.pdf), pages 1–4. Monthly total, China, South Korea and Taiwan were transcribed. Other is the residual, not an independently published market. January 2023–October 2026 (46 observations). Recent 2026 data are provisional/preliminary. Arrivals are visits rather than unique leisure tourists.
 
 ## Model evaluation
@@ -33,4 +35,4 @@ Prioritize Korean and Taiwanese acquisition tests; monitor China separately. Eva
 
 ## Reproduce
 
-Install numpy, pandas, statsmodels and scikit-learn, then run `python reanalysis.py` in this directory. See [input data](monthly_markets.csv), [validation](validation.csv), [monthly forecasts](forecast.csv) and [scenarios](scenarios.csv). Historical Prophet code and previous forecasts remain archived in the repository for comparison.
+Install numpy, pandas, statsmodels and scikit-learn, then run `python reanalysis.py` in this directory. See [input data](monthly_markets.csv), [validation](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/blob/46caa3d1ffbf6ab7c6722ac1105c4d44a62fb57e/forecast_2027_revised/validation.csv), [monthly forecasts](https://github.com/yuhi-nishiyama/japan-inbound-tourism-analysis/blob/46caa3d1ffbf6ab7c6722ac1105c4d44a62fb57e/forecast_2027_revised/forecast.csv) and [scenarios](scenarios.csv). Historical Prophet code and previous forecasts remain archived in the repository for comparison.
