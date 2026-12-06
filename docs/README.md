@@ -1,6 +1,6 @@
 # 分析コード・データの目次
 
-[トップページ](../README.md) ｜ [企業向けレポート](../reports/README.md)
+[トップページ](../README.md) ｜ [企業向けレポート](../reports/japan-inbound-tourism-2027.pdf)
 
 ## 01 データの確認
 | 内容 | ファイル |
@@ -25,7 +25,7 @@
 |---|---|
 | 月別の外客数予測 | [CSV](../single_forecast_2027/monthly_forecast.csv) |
 | 国別の外客数・消費額予測 | [CSV](../single_forecast_2027/market_forecast.csv) |
-| 企業向けの分析結果 | [レポート](../reports/README.md) |
+| 企業向けの分析結果 | [レポート](../reports/japan-inbound-tourism-2027.pdf) |
 
 ## 04 再現手順
 リポジトリのルートで実行。
