@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f actuals_2025/data/csv/*.csv actuals_2025/generated_csv/*.csv
+          git add -f actuals_2025/data/csv/jnto_2025.csv actuals_2025/data/csv/spending_reference2_2025.csv actuals_2025/data/csv/arrivals_monthly.csv actuals_2025/data/csv/general_per_visitor_yen.csv actuals_2025/generated_csv/market_analysis.csv actuals_2025/generated_csv/general_spending_mix.csv
           if ! git diff --cached --quiet; then
             git commit -m "Publish selected-sheet official tourism CSVs"
             git push origin HEAD:main

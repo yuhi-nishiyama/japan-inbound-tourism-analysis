@@ -17,10 +17,6 @@ def download():
     spending = pd.read_excel(SPENDING_URL, sheet_name="参考2", header=None)
     jnto.to_csv(CSV / "jnto_2025.csv", index=False, header=False, encoding="utf-8-sig")
     spending.to_csv(CSV / "spending_reference2_2025.csv", index=False, header=False, encoding="utf-8-sig")
-    pd.DataFrame([
-        {"file": "jnto_2025.csv", "url": JNTO_URL, "sheet": "2025"},
-        {"file": "spending_reference2_2025.csv", "url": SPENDING_URL, "sheet": "参考2"},
-    ]).assign(retrieved_utc=pd.Timestamp.now(tz="UTC").isoformat()).to_csv(CSV / "sources.csv", index=False)
 
 # 2. Prepare the spending table using its observed row/column layout.
 def spending_data():
@@ -89,9 +85,19 @@ def analyze():
     unit = pd.read_csv(CSV / "general_per_visitor_yen.csv").set_index("market")
     arrivals = pd.read_csv(CSV / "arrivals_monthly.csv")
     annual = arrivals.groupby("market")["visitors"].sum().sort_values(ascending=False)
-    annual.to_csv(OUT / "annual_arrivals.csv", encoding="utf-8-sig")
-    unit.drop(index=["全国籍・地域", "その他"]).sort_values("total", ascending=False).to_csv(OUT / "general_market_per_visitor.csv", encoding="utf-8-sig")
-    unit.loc[["中国", "台湾", "米国"], ["lodging", "shopping", "food"]].to_csv(OUT / "three_market_comparison.csv", encoding="utf-8-sig")
+    # Combine the market-level indicators in one table.
+    # JNTO counts all arrivals; spending is per general visitor only.
+    market = unit.drop(index="その他").rename(columns={
+        "total": "spend_per_general_visitor_yen",
+        **{name: f"{name}_yen" for name in unit.columns if name != "total"},
+    })
+    market = market.join(annual.rename(index={"総数": "全国籍・地域"}).rename("annual_arrivals_all_visitors"), how="left", validate="one_to_one")
+    if market["annual_arrivals_all_visitors"].isna().any():
+        raise ValueError("Missing annual arrivals for a selected market")
+    market = market[["annual_arrivals_all_visitors", *[c for c in market.columns if c != "annual_arrivals_all_visitors"]]]
+    ranked = market.drop(index="全国籍・地域").sort_values("spend_per_general_visitor_yen", ascending=False)
+    market = pd.concat([market.loc[["全国籍・地域"]], ranked])
+    market.to_csv(OUT / "market_analysis.csv", encoding="utf-8-sig")
 
     # General visitor spending mix, NOT the all-visitor spending total.
     national = unit.loc["全国籍・地域"]
@@ -100,18 +106,14 @@ def analyze():
     breakdown = amounts.rename("yen_per_general_visitor").to_frame()
     breakdown["share_pct"] = breakdown["yen_per_general_visitor"] / national["total"] * 100
     breakdown.to_csv(OUT / "general_spending_mix.csv", encoding="utf-8-sig")
-    pd.DataFrame([{
-        "year": 2025,
-        "arrivals": annual.loc["総数"],
-        "general_per_visitor_yen": national["total"],
-        "general_top_three_category_share_pct": breakdown.loc[["lodging","shopping","food"],"share_pct"].sum(),
-    }]).to_csv(OUT / "summary.csv", index=False)
     ax = breakdown["share_pct"].sort_values().plot.barh(title="2025 general visitor spending mix (%)")
     ax.set_xlabel("Share of spending per general visitor (%)")
     plt.tight_layout()
     plt.savefig(OUT / "general_spending_mix.png", dpi=160)
     plt.close()
-    print(pd.read_csv(OUT / "summary.csv").to_string(index=False))
+    print(f"2025 arrivals: {annual.loc['総数']:,}")
+    print(f"General visitor spending per trip: {national['total']:,.2f} yen")
+    print(f"Top three categories: {breakdown.loc[['lodging', 'shopping', 'food'], 'share_pct'].sum():.2f}%")
 
 if __name__ == "__main__":
     download()
